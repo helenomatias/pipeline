@@ -1,0 +1,47 @@
+name: SQL Reviewer
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+    paths:
+      - "**/*.sql"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  sql-review:
+
+    runs-on: ubuntu-latest
+
+    if: github.event.pull_request.draft == false
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate review
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+          MIA_API_URL: ${{ secrets.MIA_API_URL }}
+          MIA_API_KEY: ${{ secrets.MIA_API_KEY }}
+
+        run: |
+          python .github/scripts/review.py
