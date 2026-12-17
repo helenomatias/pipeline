@@ -127,16 +127,4 @@ jobs:
         run: |
           echo "SQLFluff encontrou erros. Merge bloqueado pelo check."
           exit 1
-      
-      # AUTO MERGE
-      - name: Auto Merge PR
-        if: steps.lint.outputs.exit_code == '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          gh pr merge "$PR_NUMBER" \
-            --repo "$GH_REPO" \
-            --squash \
-            --auto	
+
