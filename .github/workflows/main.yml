@@ -123,12 +123,6 @@ jobs:
               body: body
             });
             
-      # ALTERAÇÃO 3: reprova o job somente após comentar
-      - name: Fail if SQLFluff found errors
-        if: steps.lint.outputs.exit_code != '' && steps.lint.outputs.exit_code != '0'
-        run: |
-          echo "SQLFluff encontrou erros. Merge bloqueado pelo check."
-          exit 1
 
       # Chamada do agent
       - name: Install Copilot CLI
@@ -197,3 +191,10 @@ jobs:
               repo: context.repo.repo,
               body: body
             });
+
+      # ALTERAÇÃO 3: reprova o job somente após comentar
+      - name: Fail if SQLFluff found errors
+        if: steps.lint.outputs.exit_code != '' && steps.lint.outputs.exit_code != '0'
+        run: |
+          echo "SQLFluff encontrou erros. Merge bloqueado pelo check."
+          exit 1
